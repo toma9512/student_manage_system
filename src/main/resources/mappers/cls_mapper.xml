@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.korit.student_manage_system.mapper.ClsMapper">
+    <resultMap id="ClsResultMap" type="com.korit.student_manage_system.entity.Cls">
+        <id property="clsId" column="cls_id"/>
+        <result property="clsName" column="cls_name"/>
+        <result property="clsDscpt" column="cls_dscpt"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+    </resultMap>
+
+    <select id="getClassList" resultMap="ClsResultMap">
+        select
+            *
+        from
+            cls_tb;
+    </select>
+
+    <insert id="addClass">
+        insert into
+            cls_tb
+        values
+            (0, #{clsName}, #{clsDscpt}, now(), null);
+    </insert>
+
+    <update id="modifyClass">
+        update
+            cls_tb
+        set
+            cls_name = #{clsName},
+            cls_dscpt = #{clsDscpt},
+            update_dt = now()
+        where
+            cls_id = #{clsId};
+    </update>
+
+    <delete id="removeClass">
+        delete from
+            cls_tb
+        where
+            cls_id = #{clsId};
+    </delete>
+
+    <select id="getStdtClassList" resultMap="ClsResultMap">
+        select
+
+        from
+            stdt_cls_tb sct
+            join cls_tb ct on (ct.cls_id = sct.cls_id)
+        where
+            sct.user_id = #{userId};
+    </select>
+</mapper>
